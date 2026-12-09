@@ -1,156 +1,296 @@
-Digital Twin Substation ⚡🏭
-An AI/ML-driven Digital Twin platform for Extra High Voltage (EHV) Electrical Substations. It enables real-time SCADA/telemetry streaming, interactive 3D component visualization, automated fault detection and diagnosis, physics-informed load simulations, and health tracking across critical power grid assets.
+# ⚡ Digital Twin Substation
 
-🌟 Key Features
-Interactive 3D Substation Visualization: WebGL/Three.js-based rendering of substation layouts and assets (transformers, circuit breakers, isolators, busbars, and bay lines).
-Real-Time Telemetry & Monitoring: Live streaming of sensor parameters (temperature, voltage, current, pressure, vibration, load factor) via Firebase Realtime Database.
-AI/ML Fault Detection & Predictive Maintenance:
-Multi-component anomaly detection and diagnosis (Isolation Forest, XGBoost, LSTM).
-Health index scoring and remaining useful life (RUL) estimation.
-Anomaly classification across transformers, busbars, breakers, and isolators.
-Physics & Scenario Simulation:
-What-if scenario testing under extreme load, ambient conditions, and phase faults.
-Thermal runaway and overload consequence forecasting.
-GIS Substation Mapping: Interactive geospatial mapping using React Leaflet for substation location and topology overviews.
-Alerting & Notification Engine: Automated email alerts for critical threshold violations and anomaly predictions via SMTP.
-🏗️ System Architecture
-The platform follows a decoupled, microservices-oriented architecture:
+An AI/ML-driven Digital Twin platform for Extra High Voltage (EHV) electrical substations. The platform combines real-time SCADA/telemetry monitoring, interactive 3D visualization, intelligent fault detection, predictive maintenance, and physics-informed simulations to support smarter and more reliable power grid operations.
 
-┌────────────────────────────────────────────────────────┐
-│                   Next.js Frontend                     │
-│         (Three.js 3D View, Leaflet GIS, Recharts)      │
-└───────────────────────────┬────────────────────────────┘
-                            │ REST / SSE
-                            ▼
-┌────────────────────────────────────────────────────────┐
-│                   Node.js / Express API                │
-│    (Asset Management, Firebase Sync, Auth & Alerts)    │
-└─────────────┬────────────────────────────┬─────────────┘
-              │ MongoDB                    │ REST
-              ▼                            ▼
-   ┌──────────────────────┐   ┌──────────────────────────┐
-   │    MongoDB Database   │   │     FastAPI ML Engine    │
-   │  (Substations, Logs) │   │  (XGBoost, LSTM, Models) │
-   └──────────────────────┘   └──────────────────────────┘
-Component Stack
-Service	Technologies	Description
-Frontend	Next.js (App Router), React, Three.js, Tailwind CSS, Recharts, Lucide Icons	3D rendering, live dashboards, GIS substation locator, simulation control panel.
-Backend	Node.js, Express, TypeScript, Mongoose, Firebase Admin, Nodemailer	Business logic, telemetry ingestion, database orchestration, video/stream proxies.
-ML Engine	Python 3.10+, FastAPI, Uvicorn, Scikit-learn, XGBoost, PyTorch/LSTM, Pandas	Real-time inferencing, anomaly detection, scenario simulation, feature engineering.
-Database	MongoDB & Firebase Realtime Database	Primary configuration storage and live real-time state synchronization.
-📂 Project Structure
+---
+
+## 🌟 Key Features
+
+### 1. Interactive 3D Substation Visualization
+- WebGL and Three.js-powered rendering of substation layouts and electrical assets.
+- Interactive visualization of transformers, circuit breakers, isolators, busbars, and bay lines.
+- Component-level exploration and monitoring.
+
+### 2. Real-Time Telemetry & Monitoring
+- Live sensor parameter streaming through Firebase Realtime Database.
+- Monitoring of temperature, voltage, current, pressure, vibration, and load factor.
+- Real-time dashboards with interactive charts and trend analysis.
+
+### 3. AI/ML Fault Detection & Predictive Maintenance
+- Multi-component anomaly detection and fault diagnosis.
+- ML models including Isolation Forest, XGBoost, and LSTM.
+- Equipment health-index scoring.
+- Remaining Useful Life (RUL) estimation.
+- Anomaly classification across transformers, busbars, circuit breakers, and isolators.
+
+### 4. Physics-Based Scenario Simulation
+- What-if scenario testing under extreme load and varying ambient conditions.
+- Phase-fault and overload scenario analysis.
+- Thermal runaway and overload consequence forecasting.
+
+### 5. GIS Substation Mapping
+- Interactive geospatial visualization using React Leaflet.
+- Substation location mapping and topology overviews.
+
+### 6. Alerting & Notification Engine
+- Automated email notifications for critical threshold violations.
+- Alerts for detected anomalies and predicted equipment failures.
+- SMTP-based notification integration.
+
+---
+
+## 🏗️ System Architecture
+
+The platform follows a decoupled, microservices-oriented architecture, separating frontend visualization, backend business logic, data management, and machine learning inference.
+
+```text
+                   ┌──────────────────────────────────┐
+                   │          Next.js Frontend        │
+                   │                                  │
+                   │  Three.js | Leaflet | Recharts   │
+                   └─────────────────┬────────────────┘
+                                     │
+                                REST / SSE
+                                     │
+                   ┌─────────────────▼────────────────┐
+                   │       Node.js / Express API      │
+                   │                                  │
+                   │ Asset Management | Auth | Alerts │
+                   │       Firebase Synchronization   │
+                   └──────────┬──────────────┬────────┘
+                              │              │
+                         MongoDB            REST
+                              │              │
+                 ┌────────────▼───┐  ┌───────▼──────────┐
+                 │    MongoDB     │  │  FastAPI ML      │
+                 │    Database    │  │     Engine       │
+                 │                │  │                  │
+                 │ Assets & Logs  │  │ XGBoost | LSTM   │
+                 └────────────────┘  │ Anomaly Detection│
+                                     └──────────────────┘
+
+                       Firebase Realtime Database
+                         (Live Telemetry Sync)
+```
+
+---
+
+## 🛠️ Technology Stack
+
+| Component | Technologies | Responsibilities |
+|---|---|---|
+| Frontend | Next.js, React, Three.js, Tailwind CSS, Recharts, Lucide Icons | 3D visualization, dashboards, GIS maps, and simulation interfaces |
+| Backend | Node.js, Express.js, TypeScript, Mongoose, Firebase Admin, Nodemailer | REST APIs, asset management, authentication, database operations, and alerts |
+| ML Engine | Python, FastAPI, Scikit-learn, XGBoost, PyTorch, Pandas | Anomaly detection, fault diagnosis, predictive analytics, and simulations |
+| Database | MongoDB, Firebase Realtime Database | Persistent asset data, logs, and real-time telemetry synchronization |
+| Visualization | WebGL, Three.js, React Leaflet, Recharts | Interactive 3D models, geospatial mapping, and parameter visualization |
+| Deployment | Docker, Docker Compose | Containerization and multi-service orchestration |
+
+---
+
+## 📂 Project Structure
+
+```text
 Digital-Twin-Substation/
-├── backend/                       # Express.js API (TypeScript)
+│
+├── backend/
 │   ├── src/
-│   │   ├── config/                # Environment and DB configs
-│   │   ├── controllers/           # API handlers (diagnosis, simulation, video)
-│   │   ├── middleware/            # Error handling, validation
-│   │   ├── routes/                # Express endpoint definitions
-│   │   └── app.ts                 # Server entry point
+│   │   ├── config/                # Environment and database configuration
+│   │   ├── controllers/            # API request handlers
+│   │   ├── middleware/             # Validation and error handling
+│   │   ├── routes/                 # Express API routes
+│   │   └── app.ts                  # Backend entry point
 │   └── package.json
 │
-├── frontend/                      # Next.js App Router Frontend
-│   ├── public/                    # 3D models, textures, static assets
+├── frontend/
+│   ├── public/                     # 3D models, textures, and static assets
 │   ├── src/
-│   │   ├── app/                   # Next.js pages & routes
-│   │   │   ├── asset-details/     # Component deep dive (Transformer, Breaker, etc.)
-│   │   │   ├── create-substation/ # Wizard to register substations
-│   │   │   ├── diagnosis/         # AI fault analysis & diagnosis views
-│   │   │   ├── live-trend/        # Real-time telemetry charts
-│   │   │   ├── simulation/        # What-if scenario simulator
-│   │   │   └── view-substations/  # 3D canvas and GIS map view
-│   │   ├── components/            # UI components, 3D Canvas, dashboards
-│   │   └── lib/                   # API client, Firebase listeners, utils
+│   │   ├── app/                    # Next.js application routes
+│   │   │   ├── asset-details/      # Equipment details
+│   │   │   ├── create-substation/  # Substation registration
+│   │   │   ├── diagnosis/          # Fault diagnosis interface
+│   │   │   ├── live-trend/         # Real-time telemetry charts
+│   │   │   ├── simulation/         # Scenario simulation
+│   │   │   └── view-substations/   # 3D and GIS visualization
+│   │   ├── components/             # Reusable UI components
+│   │   └── lib/                    # API clients and utilities
 │   └── package.json
 │
-├── ml/                            # Machine Learning & Simulation Service
-│   ├── data/                      # Training & sample datasets
-│   ├── model_files/               # Pretrained models (.pkl, .joblib, .pt)
-│   ├── notebooks/                 # Model training & EDA notebooks
+├── ml/
+│   ├── data/                       # Training and sample datasets
+│   ├── model_files/                # Serialized ML models
+│   ├── notebooks/                  # Training and EDA notebooks
 │   ├── src/
-│   │   ├── endpoints/             # FastAPI route routers
-│   │   ├── inference/             # Model inference pipelines (Transformer, Breaker, etc.)
-│   │   ├── preprocessing/         # Scalers and feature transformers
-│   │   └── main.py                # FastAPI entry point
+│   │   ├── endpoints/              # FastAPI routers
+│   │   ├── inference/              # Model inference pipelines
+│   │   ├── preprocessing/          # Data preprocessing
+│   │   └── main.py                 # ML service entry point
 │   └── requirements.txt
 │
-├── docker-compose.yml             # Multi-container orchestration
-├── .env.example                   # Unified environment variable template
+├── docker-compose.yml              # Multi-container orchestration
+├── .env.example                    # Environment variable template
 └── README.md
-🚀 Getting Started
-Prerequisites
-Node.js (v18.0 or newer)
-Python (v3.10 - 3.12 recommended)
-Docker & Docker Compose (Optional, for containerized run)
-MongoDB (Local instance or Atlas connection)
-Option 1: Docker Compose (Quickstart)
-Spin up MongoDB, the ML engine, the backend API, and the Next.js frontend with one command:
+```
 
-docker-compose up --build
-Services will be accessible at:
+---
 
-Frontend: http://localhost:3000
-Backend API: http://localhost:5000
-ML Service: http://localhost:8000
-ML Swagger Docs: http://localhost:8000/docs
-Option 2: Local Development Setup
-1. Setup ML Service (FastAPI)
+## 🚀 Getting Started
+
+### Prerequisites
+
+Ensure the following tools are installed:
+
+- [Node.js](https://nodejs.org/) (v18 or later)
+- [Python](https://www.python.org/) (v3.10–3.12 recommended)
+- [Docker](https://www.docker.com/) and Docker Compose (optional)
+- MongoDB (local installation or MongoDB Atlas)
+
+### Option 1: Run Using Docker Compose
+
+If Docker Compose is configured for all services, start the application with:
+
+```bash
+docker compose up --build
+```
+
+The services are expected to be accessible at:
+
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:3000 |
+| Backend API | http://localhost:5000 |
+| ML Service | http://localhost:8000 |
+| ML API Documentation | http://localhost:8000/docs |
+
+### Option 2: Run Services Locally
+
+#### 1. Start the ML Service
+
+```bash
 cd ml
+
 python -m venv .venv
+```
 
-# Windows
+Activate the virtual environment:
+
+**Windows**
+```bash
 .venv\Scripts\activate
-# Linux/macOS
-source .venv/bin/activate
+```
 
+**Linux/macOS**
+```bash
+source .venv/bin/activate
+```
+
+Install dependencies and start the service:
+
+```bash
 pip install -r requirements.txt
 python src/main.py
-ML service starts on http://localhost:8000.
+```
 
-2. Setup Backend (Node.js/Express)
+ML service: `http://localhost:8000`
+
+#### 2. Start the Backend
+
+Open a new terminal:
+
+```bash
 cd backend
 npm install
 npm run dev
-Backend API starts on http://localhost:5000.
+```
 
-3. Setup Frontend (Next.js)
+Backend API: `http://localhost:5000`
+
+#### 3. Start the Frontend
+
+Open another terminal:
+
+```bash
 cd frontend
 npm install
 npm run dev
-Frontend runs on http://localhost:3000.
+```
 
-⚙️ Environment Configuration
-Create .env files in backend/ and frontend/ (or use the root .env.example as a template):
+Frontend: `http://localhost:3000`
 
-Backend (backend/.env)
+---
+
+## ⚙️ Environment Configuration
+
+Configure the required environment variables before starting the application.
+
+### Backend Environment
+
+Create a `backend/.env` file:
+
+```env
 PORT=5000
+
 MONGODB_URI=mongodb://127.0.0.1:27017/oceanberg-digital-twin
+
 ML_SERVICE_URL=http://localhost:8000
+
 ALLOWED_ORIGINS=*
 
-# Firebase Auth / Credentials
+# Firebase Configuration
 FIREBASE_USER_EMAIL=admin@example.com
 FIREBASE_USER_PASSWORD=your_password
 FIREBASE_SERVICE_ACCOUNT_PATH=path/to/serviceAccountKey.json
 
-# SMTP Notifications (Optional)
+# SMTP Configuration
 SMTP_HOST=smtp.mailtrap.io
 SMTP_PORT=2525
 SMTP_USER=your_smtp_user
 SMTP_PASS=your_smtp_password
-Frontend (frontend/.env.local)
-NEXT_PUBLIC_BACKEND_URL=http://localhost:5000
-NEXT_PUBLIC_FIREBASE_DATABASE_URL=https://<your-project>-default-rtdb.firebaseio.com
-🧠 ML Inference & Substation Components
-The ML service assesses specific failure modes and health metrics per equipment class:
+```
 
-Power Transformer: DGA (Dissolved Gas Analysis), top-oil temperature, winding temperature, dielectric breakdown voltage, vibration anomaly classification.
-Circuit Breaker: Contact wear, SF6 gas pressure drops, trip coil current anomalies, operation timing deviation.
-Disconnect Switch / Isolator: Contact misalignment, temperature differentials, mechanical binding during switching operations.
-Busbar & Baylines: Overload current spikes, thermal imbalances, and phase voltage symmetry.
-📜 Documentation & Guides
-PARAMETER_VISUALIZATION_IMPROVEMENTS.md — SCADA parameter mapping and dashboard charting enhancements.
-SIMULATION_ENHANCEMENTS.md — What-if simulation engine documentation and load flow models.
-VIDEO_ANIMATION_FIXES.md — Substation 3D camera animations and video stream integration notes.
-📄 License
+### Frontend Environment
+
+Create a `frontend/.env.local` file:
+
+```env
+NEXT_PUBLIC_BACKEND_URL=http://localhost:5000
+
+NEXT_PUBLIC_FIREBASE_DATABASE_URL=https://<your-project>-default-rtdb.firebaseio.com
+```
+
+**Important:** Replace placeholder values with your actual credentials. Never commit real passwords, API keys, service-account files, or secrets to version control.
+
+---
+
+## 🧠 ML Inference & Equipment Monitoring
+
+The ML engine supports equipment-specific analysis and monitoring.
+
+| Equipment | Parameters & Failure Indicators |
+|---|---|
+| Power Transformer | Dissolved Gas Analysis (DGA), top-oil temperature, winding temperature, dielectric breakdown voltage, and vibration anomalies |
+| Circuit Breaker | Contact wear, SF6 gas pressure, trip-coil current anomalies, and operating-time deviations |
+| Disconnect Switch / Isolator | Contact misalignment, temperature differences, and mechanical binding |
+| Busbar & Bay Lines | Overload current spikes, thermal imbalances, and phase-voltage asymmetry |
+
+The ML service processes equipment parameters to support anomaly detection, fault analysis, and predictive maintenance workflows.
+
+---
+
+## 📚 Documentation
+
+Additional technical documentation:
+
+- [Parameter Visualization Improvements](https://github.com/ajaiselvaraj/DIGITAL_TWIN_SUBSTATION/blob/main/PARAMETER_VISUALIZATION_IMPROVEMENTS.md) – SCADA parameter mapping and dashboard charting enhancements.
+- [Simulation Enhancements](https://github.com/ajaiselvaraj/DIGITAL_TWIN_SUBSTATION/blob/main/SIMULATION_ENHANCEMENTS.md) – Scenario simulation and load-flow model documentation.
+- [Video Animation Fixes](https://github.com/ajaiselvaraj/DIGITAL_TWIN_SUBSTATION/blob/main/VIDEO_ANIMATION_FIXES.md) – 3D camera animations and video-stream integration notes.
+
+---
+
+## 📄 License
+
 This project is proprietary and confidential. All rights reserved.
+
+---
+
+**Digital Twin Substation** – Bringing intelligent monitoring, predictive insights, and interactive visualization to electrical power infrastructure.
